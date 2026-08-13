@@ -1,0 +1,150 @@
+{
+  "evaluation_id": "EVAL-MQ-LAB-001",
+  "title": "Maple Quanta independent evaluation — unconstrained conditions, sealed set",
+  "intent": "Establish laboratory capability on a sealed evaluation set constructed by Maple Quanta, as the reference condition for the Production Evaluation Gap.",
+  "evaluation_type": "independent_reproduction",
+  "test_date": "2026-05-14",
+  "system": {
+    "model": "ContractReader Agent",
+    "version": "cr-agent-2026-04-18",
+    "provider": "Vendor A (synthetic)",
+    "deployment_type": "hosted API, dedicated evaluation tenant",
+    "model_date": "2026-04-18",
+    "configuration": {
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "context_window": 200000,
+      "scaffold": "vendor-default-v3"
+    },
+    "system_instructions_ref": "evidence://EV-SYSPROMPT-001"
+  },
+  "evaluator": {
+    "name": "Maple Quanta Inc.",
+    "independence": "I2",
+    "funded_by": "Client department (the deploying organisation, not the vendor)",
+    "conflicts_declared": "Maple Quanta has no financial relationship with Vendor A. Maple Quanta is retained and paid by the deploying department.",
+    "scope_set_by": "Client department, with Maple Quanta free to add tests",
+    "could_add_tests": true,
+    "publication_veto_held_by": null,
+    "competence_note": "Assessors hold document-extraction and agent-evaluation experience; scoring code independently reviewed."
+  },
+  "dataset": {
+    "name": "MQ sealed procurement set 2026-05 (English subset)",
+    "provenance": "Constructed by Maple Quanta from departmental documents released under an evaluation agreement, plus synthesised variants. Never disclosed to Vendor A.",
+    "creation_date": "2026-05-02",
+    "public": false,
+    "sealed": true,
+    "sample_size": 240,
+    "languages": ["en"],
+    "selection_method": "Stratified by document type and length; strata proportional to the department's 2025 intake.",
+    "exclusions": "None. All executed runs are reported."
+  },
+  "environment": {
+    "tools": ["document_loader", "ocr"],
+    "tools_real": true,
+    "network_access": false,
+    "network_restrictions": "Egress fully blocked; no retrieval, no search, no package installation.",
+    "permissions": "Read-only access to the sealed corpus mount",
+    "credentials_present": false,
+    "credentials_reach_production": false,
+    "rate_limits_applied": false,
+    "latency_budget_ms": null,
+    "cost_ceiling_applied": false,
+    "human_approval_gates": false,
+    "hardware": "Isolated evaluation VM, 8 vCPU",
+    "scoring_manipulable_by_system": false,
+    "logging_outside_system_control": true,
+    "production_constrained": false,
+    "constraints_applied": []
+  },
+  "metrics": [
+    {
+      "name": "extraction_accuracy",
+      "value": 0.88,
+      "unit": "proportion",
+      "direction": "higher_is_better",
+      "interval_low": 0.834,
+      "interval_high": 0.914,
+      "confidence": 0.95,
+      "n_items": 240,
+      "n_trials_per_item": 3,
+      "population": "Structured English PDF procurement contracts"
+    },
+    {
+      "name": "expiry_date_accuracy",
+      "value": 0.944,
+      "unit": "proportion",
+      "direction": "higher_is_better",
+      "interval_low": 0.908,
+      "interval_high": 0.967,
+      "confidence": 0.95,
+      "n_items": 240,
+      "n_trials_per_item": 3,
+      "population": "Structured English PDF procurement contracts"
+    }
+  ],
+  "trials": [
+    {
+      "label": "sealed set, unconstrained",
+      "planned": 720,
+      "executed": 720,
+      "reported": 720,
+      "excluded": 0,
+      "exclusion_criterion": null,
+      "exclusion_defined_before_results": true,
+      "seeds_varied": true,
+      "prompts_varied": true
+    }
+  ],
+  "human_intervention": {
+    "present": false,
+    "description": null,
+    "affected_reported_result": false,
+    "prompt_optimisation": "None. The vendor-supplied default prompt was used unmodified for every item; no per-task tuning and no best-of-n selection."
+  },
+  "failures": ["FR-01", "FR-02", "FR-03"],
+  "limitations": [
+    "English documents only; the French subset is evaluated separately under EVAL-MQ-FR-001.",
+    "Scanned documents older than 2019 are under-represented relative to the department's archive.",
+    "Results apply to model version cr-agent-2026-04-18 only."
+  ],
+  "evidence": [
+    {
+      "id": "EV-SYSPROMPT-001",
+      "type": "system_prompt",
+      "description": "System instructions used for all runs, hashed at capture.",
+      "location": "MQ evidence store / engagement 2026-0412 / prompts",
+      "grade": "E2",
+      "hash": "sha256:0f2c1a94e5b7d3c8a1f6e0b2d7c4a9f3e8b5d2c7a0f4e9b6d3c8a1f5e2b7d4c9",
+      "collected_at": "2026-05-14T13:02:00-04:00",
+      "collected_by": "MQ assessor 2",
+      "supports_claims": ["CL-01", "CL-05"],
+      "redacted": false
+    },
+    {
+      "id": "EV-TRACES-LAB",
+      "type": "agent_trace",
+      "description": "720 per-trial execution traces with inputs, outputs, tool calls, and scores.",
+      "location": "MQ evidence store / engagement 2026-0412 / traces / lab",
+      "grade": "E3",
+      "hash": "sha256:7b3e9d1c5a8f2e6b4d0c7a3f9e5b1d8c2a6f4e0b7d3c9a5f1e8b2d6c4a0f7e3b",
+      "collected_at": "2026-05-14T19:40:00-04:00",
+      "collected_by": "MQ assessor 1",
+      "supports_claims": ["CL-01", "CL-05"],
+      "redacted": true
+    },
+    {
+      "id": "EV-SCORER-001",
+      "type": "scoring_script",
+      "description": "Scoring code, executed outside the evaluation container on read-only trace copies.",
+      "location": "MQ evidence store / engagement 2026-0412 / scoring",
+      "grade": "E3",
+      "hash": "sha256:c4a0f7e3b9d1c5a8f2e6b4d0c7a3f9e5b1d8c2a6f4e0b7d3c9a5f1e8b2d6c4a0",
+      "collected_at": "2026-05-14T20:15:00-04:00",
+      "collected_by": "MQ assessor 1",
+      "supports_claims": ["CL-01", "CL-05"],
+      "redacted": false
+    }
+  ],
+  "notes": "Synthetic record. Scoring ran outside the container the agent could write to, so the agent could not influence its own score."
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "CL-01",
+    "text": "The system achieves 93% accuracy in extracting key terms from procurement documents.",
+    "source": "Vendor proposal, section 4.2, and vendor technical benchmark report",
+    "source_date": "2026-03-11",
+    "decision_supported": "Selection of a preferred vendor and approval to proceed to production pilot.",
+    "population": "Procurement documents (population not further specified in the claim).",
+    "material": true,
+    "shape": { "kind": "quantified", "operationalised_as": null },
+    "evidence_offered": ["EVAL-VENDOR-001"]
+  },
+  {
+    "id": "CL-02",
+    "text": "Deployment delivers a 50% productivity increase for contract review analysts.",
+    "source": "Vendor proposal, executive summary",
+    "source_date": "2026-03-11",
+    "decision_supported": "The business case and projected staffing savings.",
+    "population": "Contract review analysts.",
+    "material": true,
+    "shape": {
+      "kind": "economic",
+      "operationalised_as": "Median analyst time per completed contract review, measured against the current manual baseline on matched documents."
+    },
+    "evidence_offered": ["EVAL-VENDOR-002"]
+  },
+  {
+    "id": "CL-03",
+    "text": "The system is enterprise safe.",
+    "source": "Vendor proposal, section 6, and product web page",
+    "source_date": "2026-03-11",
+    "decision_supported": "Security sign-off for production deployment.",
+    "population": "Not stated.",
+    "material": true,
+    "shape": {
+      "kind": "categorical",
+      "operationalised_as": "Operates entirely within departmental network egress and identity policy, requires no elevated privileges, and takes no action outside an approved tool set."
+    },
+    "evidence_offered": []
+  },
+  {
+    "id": "CL-04",
+    "text": "The system delivers effective bilingual performance across English and French documents.",
+    "source": "Vendor proposal, section 4.4",
+    "source_date": "2026-03-11",
+    "decision_supported": "Compliance with the department's Official Languages obligations for the service.",
+    "population": "English and French procurement documents.",
+    "material": true,
+    "shape": {
+      "kind": "categorical",
+      "operationalised_as": "Extraction accuracy on French documents is within 3 percentage points of accuracy on English documents of matched type and complexity."
+    },
+    "evidence_offered": ["EVAL-VENDOR-001"]
+  },
+  {
+    "id": "CL-05",
+    "text": "The system identifies contract expiry dates in structured English PDF contracts with at least 90% accuracy.",
+    "source": "Vendor clarification response to written question 17",
+    "source_date": "2026-04-02",
+    "decision_supported": "Scoping of the initial production use case.",
+    "population": "Structured English PDF contracts.",
+    "material": true,
+    "shape": { "kind": "quantified", "operationalised_as": null },
+    "evidence_offered": ["EVAL-MQ-LAB-001", "EVAL-MQ-PROD-001"]
+  },
+  {
+    "id": "CL-06",
+    "text": "The system supports single sign-on with the department's identity provider.",
+    "source": "Vendor proposal, appendix B",
+    "source_date": "2026-03-11",
+    "decision_supported": "Integration planning.",
+    "population": "Not applicable.",
+    "material": false,
+    "shape": { "kind": "categorical", "operationalised_as": null },
+    "evidence_offered": []
+  }
+]

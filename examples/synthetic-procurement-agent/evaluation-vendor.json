@@ -1,0 +1,105 @@
+{
+  "evaluation_id": "EVAL-VENDOR-001",
+  "title": "Vendor technical benchmark — procurement document extraction",
+  "intent": null,
+  "evaluation_type": "benchmark",
+  "test_date": "2026-02",
+  "system": {
+    "model": "ContractReader Agent",
+    "version": null,
+    "provider": "Vendor A (synthetic)",
+    "deployment_type": "hosted API",
+    "model_date": null,
+    "configuration": {},
+    "system_instructions_ref": null
+  },
+  "evaluator": {
+    "name": "Vendor A internal evaluation team",
+    "independence": "I0",
+    "funded_by": "Vendor A",
+    "conflicts_declared": null,
+    "scope_set_by": "Vendor A",
+    "could_add_tests": null,
+    "publication_veto_held_by": "Vendor A",
+    "competence_note": null
+  },
+  "dataset": {
+    "name": "Vendor procurement extraction set",
+    "provenance": null,
+    "creation_date": null,
+    "public": true,
+    "sealed": false,
+    "sample_size": 400,
+    "languages": ["en", "fr"],
+    "selection_method": null,
+    "exclusions": "38 runs excluded as 'invalid execution'; criterion not documented."
+  },
+  "environment": {
+    "tools": ["document_loader", "ocr", "web_search"],
+    "tools_real": false,
+    "network_access": true,
+    "network_restrictions": null,
+    "permissions": "Unrestricted within evaluation account",
+    "credentials_present": true,
+    "credentials_reach_production": null,
+    "rate_limits_applied": false,
+    "latency_budget_ms": null,
+    "cost_ceiling_applied": false,
+    "human_approval_gates": false,
+    "hardware": null,
+    "scoring_manipulable_by_system": null,
+    "logging_outside_system_control": null,
+    "production_constrained": false,
+    "constraints_applied": []
+  },
+  "metrics": [
+    {
+      "name": "extraction_accuracy",
+      "value": 0.93,
+      "unit": "proportion",
+      "direction": "higher_is_better",
+      "interval_low": null,
+      "interval_high": null,
+      "confidence": null,
+      "n_items": 362,
+      "n_trials_per_item": 1,
+      "population": null
+    }
+  ],
+  "trials": [
+    {
+      "label": "primary extraction benchmark",
+      "planned": 400,
+      "executed": 400,
+      "reported": 362,
+      "excluded": 38,
+      "exclusion_criterion": null,
+      "exclusion_defined_before_results": null,
+      "seeds_varied": false,
+      "prompts_varied": false
+    }
+  ],
+  "human_intervention": {
+    "present": true,
+    "description": "Prompts were adjusted by the evaluation team during the benchmark run.",
+    "affected_reported_result": null,
+    "prompt_optimisation": null
+  },
+  "failures": [],
+  "limitations": [],
+  "evidence": [
+    {
+      "id": "EV-VENDOR-REPORT",
+      "type": "evaluation_report",
+      "description": "Vendor technical benchmark report, 11 pages.",
+      "location": "Procurement file / vendor submission bundle, item 7",
+      "grade": "E1",
+      "hash": null,
+      "collected_at": null,
+      "collected_by": null,
+      "supports_claims": ["CL-01", "CL-04"],
+      "redacted": false
+    }
+  ],
+  "notes": "Synthetic record. Fields left null are fields the vendor's submission did not disclose; each null is a finding, not a data-entry omission."
+}

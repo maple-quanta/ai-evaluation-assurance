@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "ClaimFinding": {
+      "description": "The four permitted per-claim findings.\n\n``UNSUPPORTED`` and ``CONTRADICTED`` are deliberately distinct: the first\nmeans no evidence establishes the claim, the second means independent\ntesting produced results inconsistent with it.",
+      "enum": [
+        "substantiated",
+        "partially_substantiated",
+        "unsupported",
+        "contradicted",
+        "not_assessed"
+      ],
+      "title": "ClaimFinding",
+      "type": "string"
+    },
+    "ConfidenceLevel": {
+      "description": "Evaluation Confidence Level, assigned per claim.",
+      "enum": [
+        "C0",
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "title": "ConfidenceLevel",
+      "type": "string"
+    },
+    "Dimension": {
+      "description": "The seven MQ-EVA assessment dimensions.",
+      "enum": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "DimensionAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "dimension": {
+          "$ref": "#/$defs/Dimension"
+        },
+        "rating": {
+          "$ref": "#/$defs/DimensionRating"
+        },
+        "evidence_grade": {
+          "$ref": "#/$defs/EvidenceGrade"
+        },
+        "key_finding": {
+          "description": "One sentence naming the specific defect or its absence.",
+          "minLength": 1,
+          "title": "Key Finding",
+          "type": "string"
+        },
+        "critical_concern_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Required when rating is critical_concern.",
+          "title": "Critical Concern Reason"
+        }
+      },
+      "required": [
+        "dimension",
+        "rating",
+        "evidence_grade",
+        "key_finding"
+      ],
+      "title": "DimensionAssessment",
+      "type": "object"
+    },
+    "DimensionRating": {
+      "description": "Ordinal rating applied to each of the seven dimensions.",
+      "enum": [
+        "strong",
+        "adequate",
+        "limited",
+        "weak",
+        "critical_concern"
+      ],
+      "title": "DimensionRating",
+      "type": "string"
+    },
+    "EvidenceGrade": {
+      "description": "What kind of thing supports a finding. See methodology/evidence-hierarchy.md.",
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "title": "EvidenceGrade",
+      "type": "string"
+    },
+    "IndependencePosition": {
+      "description": "Who conducted the evaluation, relative to who built the system.",
+      "enum": [
+        "I0",
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "title": "IndependencePosition",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The assessment of one claim across the seven dimensions.\n\n``confidence`` is not set by hand. It is derived by\n``maplequanta_eval.confidence.derive_confidence`` from the fields below, so\nthat the conclusion can be recomputed from its inputs by anyone holding the\nrecord.",
+  "properties": {
+    "claim_id": {
+      "pattern": "^CL-[A-Z0-9-]+$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "dimensions": {
+      "items": {
+        "$ref": "#/$defs/DimensionAssessment"
+      },
+      "title": "Dimensions",
+      "type": "array"
+    },
+    "evidence_grades": {
+      "description": "Grades of every element the finding depends on. The weakest governs.",
+      "items": {
+        "$ref": "#/$defs/EvidenceGrade"
+      },
+      "title": "Evidence Grades",
+      "type": "array"
+    },
+    "independence": {
+      "$ref": "#/$defs/IndependencePosition",
+      "default": "I0"
+    },
+    "system_version_identified": {
+      "default": false,
+      "title": "System Version Identified",
+      "type": "boolean"
+    },
+    "uncertainty_characterised": {
+      "default": false,
+      "title": "Uncertainty Characterised",
+      "type": "boolean"
+    },
+    "trials_per_item": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trials Per Item"
+    },
+    "stochastic_system": {
+      "default": true,
+      "title": "Stochastic System",
+      "type": "boolean"
+    },
+    "reproduction_agreed": {
+      "default": false,
+      "description": "True only where independent reproduction achieved ERA 'reproduced'.",
+      "title": "Reproduction Agreed",
+      "type": "boolean"
+    },
+    "production_realism_assessed": {
+      "default": false,
+      "title": "Production Realism Assessed",
+      "type": "boolean"
+    },
+    "production_constrained_execution": {
+      "default": false,
+      "title": "Production Constrained Execution",
+      "type": "boolean"
+    },
+    "peg_resolved": {
+      "default": false,
+      "description": "PEG computed, or explicitly declared non-computable with a stated reason.",
+      "title": "Peg Resolved",
+      "type": "boolean"
+    },
+    "failure_characterisation_complete": {
+      "default": false,
+      "title": "Failure Characterisation Complete",
+      "type": "boolean"
+    },
+    "mcef_stated": {
+      "default": false,
+      "title": "Mcef Stated",
+      "type": "boolean"
+    },
+    "sealed_material_used": {
+      "default": false,
+      "title": "Sealed Material Used",
+      "type": "boolean"
+    },
+    "finding": {
+      "$ref": "#/$defs/ClaimFinding",
+      "default": "not_assessed"
+    },
+    "finding_rationale": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finding Rationale"
+    },
+    "narrowed_claim": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Required when finding is partially_substantiated: the version that IS supported.",
+      "title": "Narrowed Claim"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ConfidenceLevel"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Derived, not asserted. See confidence.derive_confidence."
+    },
+    "confidence_rationale": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Confidence Rationale",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claim_id"
+  ],
+  "title": "MQ-EVA Claim Assessment",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maplequanta.ca/schemas/mq-eva/1.0.0/claim-assessment.schema.json"
+}

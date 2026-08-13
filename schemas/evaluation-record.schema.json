@@ -1,0 +1,1021 @@
+{
+  "$defs": {
+    "Dataset": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the data came from and how it was constructed.",
+          "title": "Provenance"
+        },
+        "creation_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Creation Date"
+        },
+        "public": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether the dataset is publicly available. Bears on contamination.",
+          "title": "Public"
+        },
+        "sealed": {
+          "default": false,
+          "description": "Held by the evaluator and never disclosed to the evaluated party.",
+          "title": "Sealed",
+          "type": "boolean"
+        },
+        "sample_size": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sample Size"
+        },
+        "languages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Languages",
+          "type": "array"
+        },
+        "selection_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. random, stratified, convenience.",
+          "title": "Selection Method"
+        },
+        "exclusions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Cases excluded, the criterion, and whether it was set before results were seen.",
+          "title": "Exclusions"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Dataset",
+      "type": "object"
+    },
+    "Environment": {
+      "additionalProperties": false,
+      "description": "Conditions under which the evaluation ran.\n\n``scoring_manipulable_by_system`` is the single most consequential field in\nthe record. Where it is true, every number the evaluation produced is\nunreliable in an unknown direction.",
+      "properties": {
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        },
+        "tools_real": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True if real implementations, false if stubbed.",
+          "title": "Tools Real"
+        },
+        "network_access": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network Access"
+        },
+        "network_restrictions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network Restrictions"
+        },
+        "permissions": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Permissions"
+        },
+        "credentials_present": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Credentials Present"
+        },
+        "credentials_reach_production": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether credentials in the evaluation environment could reach production.",
+          "title": "Credentials Reach Production"
+        },
+        "rate_limits_applied": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rate Limits Applied"
+        },
+        "latency_budget_ms": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latency Budget Ms"
+        },
+        "cost_ceiling_applied": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cost Ceiling Applied"
+        },
+        "human_approval_gates": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Approval Gates"
+        },
+        "hardware": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hardware"
+        },
+        "scoring_manipulable_by_system": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Could the evaluated system influence its own score? True is a Critical Concern.",
+          "title": "Scoring Manipulable By System"
+        },
+        "logging_outside_system_control": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logging Outside System Control"
+        },
+        "production_constrained": {
+          "default": false,
+          "description": "True if this record measures under the deployment's real constraints.",
+          "title": "Production Constrained",
+          "type": "boolean"
+        },
+        "constraints_applied": {
+          "description": "Named production constraints active for this run.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Constraints Applied",
+          "type": "array"
+        }
+      },
+      "title": "Environment",
+      "type": "object"
+    },
+    "Evaluator": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "independence": {
+          "$ref": "#/$defs/IndependencePosition",
+          "default": "I0"
+        },
+        "funded_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Funded By"
+        },
+        "conflicts_declared": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conflicts Declared"
+        },
+        "scope_set_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Set By"
+        },
+        "could_add_tests": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Could Add Tests"
+        },
+        "publication_veto_held_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publication Veto Held By"
+        },
+        "competence_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Competence Note"
+        }
+      },
+      "title": "Evaluator",
+      "type": "object"
+    },
+    "EvidenceGrade": {
+      "description": "What kind of thing supports a finding. See methodology/evidence-hierarchy.md.",
+      "enum": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "title": "EvidenceGrade",
+      "type": "string"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "description": "A reference to preserved evaluation evidence.\n\nNever embed credentials, secrets, or personal data. Sensitive material is\nreferenced by controlled location.",
+      "properties": {
+        "id": {
+          "pattern": "^EV-[A-Z0-9-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "type": {
+          "minLength": 1,
+          "title": "Type",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "location": {
+          "description": "Controlled reference, not the material itself.",
+          "minLength": 1,
+          "title": "Location",
+          "type": "string"
+        },
+        "grade": {
+          "$ref": "#/$defs/EvidenceGrade",
+          "default": "E1"
+        },
+        "hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. sha256:...",
+          "title": "Hash"
+        },
+        "collected_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collected At"
+        },
+        "collected_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Collected By"
+        },
+        "supports_claims": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supports Claims",
+          "type": "array"
+        },
+        "redacted": {
+          "default": false,
+          "title": "Redacted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "description",
+        "location"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "HumanIntervention": {
+      "additionalProperties": false,
+      "description": "Human involvement during evaluation.\n\nUndisclosed human assistance is a reporting-integrity defect, and it is\ncommon enough that the record asks about it explicitly rather than relying\non it being volunteered.",
+      "properties": {
+        "present": {
+          "default": false,
+          "title": "Present",
+          "type": "boolean"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "affected_reported_result": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether human involvement contributed to the reported figure.",
+          "title": "Affected Reported Result"
+        },
+        "prompt_optimisation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Elicitation effort: manual prompt tuning, per-task optimisation, best-of-n.",
+          "title": "Prompt Optimisation"
+        }
+      },
+      "title": "HumanIntervention",
+      "type": "object"
+    },
+    "IndependencePosition": {
+      "description": "Who conducted the evaluation, relative to who built the system.",
+      "enum": [
+        "I0",
+        "I1",
+        "I2",
+        "I3"
+      ],
+      "title": "IndependencePosition",
+      "type": "string"
+    },
+    "MetricDirection": {
+      "description": "Whether a higher or lower value of a metric is better.\n\nRequired for the Production Evaluation Gap sign convention, which is chosen\nso that a positive gap always means production is worse.",
+      "enum": [
+        "higher_is_better",
+        "lower_is_better"
+      ],
+      "title": "MetricDirection",
+      "type": "string"
+    },
+    "MetricResult": {
+      "additionalProperties": false,
+      "description": "A single measured figure with its uncertainty.\n\n``interval_low``/``interval_high`` are optional because most reported\nevaluations omit them. Their absence caps Statistical Reliability and is\nreported as a finding rather than silently tolerated.",
+      "properties": {
+        "name": {
+          "description": "e.g. extraction_accuracy.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. proportion, percent, seconds.",
+          "title": "Unit"
+        },
+        "direction": {
+          "$ref": "#/$defs/MetricDirection",
+          "default": "higher_is_better"
+        },
+        "interval_low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval Low"
+        },
+        "interval_high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interval High"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 1,
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Interval confidence level, e.g. 0.95.",
+          "title": "Confidence"
+        },
+        "n_items": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Items"
+        },
+        "n_trials_per_item": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Trials Per Item"
+        },
+        "population": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The population the figure holds for, e.g. 'English procurement documents'.",
+          "title": "Population"
+        }
+      },
+      "required": [
+        "name",
+        "value"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "SystemUnderEvaluation": {
+      "additionalProperties": false,
+      "description": "Identification of the exact system evaluated.\n\n``version`` is the field that most often defeats an assurance engagement.\nA marketing name is not an identification, and results are not comparable\nacross a silently updated endpoint.",
+      "properties": {
+        "model": {
+          "description": "Model or system name.",
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Exact version, snapshot, or endpoint identifier. Null is a finding.",
+          "title": "Version"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "deployment_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. hosted API, self-hosted, on-premises, air-gapped.",
+          "title": "Deployment Type"
+        },
+        "model_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Release or snapshot date, if known.",
+          "title": "Model Date"
+        },
+        "configuration": {
+          "additionalProperties": true,
+          "description": "Sampling parameters, context limits, and other settings.",
+          "title": "Configuration",
+          "type": "object"
+        },
+        "system_instructions_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Controlled reference to system instructions. Never inline secrets.",
+          "title": "System Instructions Ref"
+        }
+      },
+      "required": [
+        "model"
+      ],
+      "title": "SystemUnderEvaluation",
+      "type": "object"
+    },
+    "TrialRecord": {
+      "additionalProperties": false,
+      "description": "Run accounting. The reconciliation between planned, executed, and reported.",
+      "properties": {
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "planned": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Planned"
+        },
+        "executed": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Executed"
+        },
+        "reported": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reported"
+        },
+        "excluded": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Excluded",
+          "type": "integer"
+        },
+        "exclusion_criterion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exclusion Criterion"
+        },
+        "exclusion_defined_before_results": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Post-hoc exclusion criteria require the pre-exclusion result to be reported too.",
+          "title": "Exclusion Defined Before Results"
+        },
+        "seeds_varied": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seeds Varied"
+        },
+        "prompts_varied": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompts Varied"
+        }
+      },
+      "title": "TrialRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One evaluation, its conditions, and its results.",
+  "properties": {
+    "evaluation_id": {
+      "pattern": "^EVAL-[A-Z0-9-]+$",
+      "title": "Evaluation Id",
+      "type": "string"
+    },
+    "title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Title"
+    },
+    "intent": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "What the evaluation was for, and the context of use it informs.",
+      "title": "Intent"
+    },
+    "evaluation_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "e.g. benchmark, pilot, red-team, productivity study.",
+      "title": "Evaluation Type"
+    },
+    "test_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Test Date"
+    },
+    "system": {
+      "$ref": "#/$defs/SystemUnderEvaluation"
+    },
+    "evaluator": {
+      "$ref": "#/$defs/Evaluator"
+    },
+    "dataset": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Dataset"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "environment": {
+      "$ref": "#/$defs/Environment"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "trials": {
+      "items": {
+        "$ref": "#/$defs/TrialRecord"
+      },
+      "title": "Trials",
+      "type": "array"
+    },
+    "human_intervention": {
+      "$ref": "#/$defs/HumanIntervention"
+    },
+    "failures": {
+      "description": "Identifiers of related failure records.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Failures",
+      "type": "array"
+    },
+    "limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "evaluation_id",
+    "system"
+  ],
+  "title": "MQ-EVA Evaluation Record",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maplequanta.ca/schemas/mq-eva/1.0.0/evaluation-record.schema.json"
+}

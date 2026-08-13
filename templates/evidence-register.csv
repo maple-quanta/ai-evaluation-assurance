@@ -1,0 +1,2 @@
+evidence_id,type,description,controlled_location,hash,collected_at,collected_by,supports_claims,evidence_grade,redacted,retention_note
+EV-001,"dataset|prompt|system_prompt|agent_trace|tool_call|configuration|model_version|scoring_script|evaluation_report|evaluator_record|other","What it is","Reference only — never the material itself","sha256:...",YYYY-MM-DDThh:mm:ss-05:00,"Who collected it","CL-01;CL-02",E0|E1|E2|E3|E4,no,"Never record credentials, keys, tokens, or personal data in this register."

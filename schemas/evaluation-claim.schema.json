@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "ClaimShape": {
+      "additionalProperties": false,
+      "description": "How a claim is expressed, which determines how it can be assessed.",
+      "properties": {
+        "kind": {
+          "default": "quantified",
+          "description": "quantified | comparative | categorical | economic",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operationalised_as": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Testable proposition agreed with the client. Required for categorical claims.",
+          "title": "Operationalised As"
+        }
+      },
+      "title": "ClaimShape",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A material assertion about the system, recorded verbatim.\n\n``text`` is stored as stated. Paraphrasing a claim during assessment is how\na weak claim quietly becomes a defensible one.",
+  "properties": {
+    "id": {
+      "pattern": "^CL-[A-Z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "text": {
+      "description": "The claim, verbatim.",
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+    },
+    "source": {
+      "description": "Who made it, in what document, when.",
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "source_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Date"
+    },
+    "decision_supported": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The decision this claim is being used to justify.",
+      "title": "Decision Supported"
+    },
+    "population": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The population the claim covers, as stated.",
+      "title": "Population"
+    },
+    "material": {
+      "default": true,
+      "description": "Would the decision change if this claim were false? Fixed before assessment.",
+      "title": "Material",
+      "type": "boolean"
+    },
+    "shape": {
+      "$ref": "#/$defs/ClaimShape"
+    },
+    "evidence_offered": {
+      "description": "Evaluation record ids or evidence ids offered in support.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence Offered",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "text",
+    "source"
+  ],
+  "title": "MQ-EVA Evaluation Claim",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maplequanta.ca/schemas/mq-eva/1.0.0/evaluation-claim.schema.json"
+}

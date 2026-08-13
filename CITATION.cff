@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+title: "MQ-EVA: Maple Quanta Evaluation Assurance Framework"
+message: "If you use this framework, please cite it as below."
+type: software
+authors:
+  - name: "Maple Quanta Inc."
+    city: Ottawa
+    country: CA
+    website: "https://maplequanta.ca"
+version: 1.0.0
+date-released: 2026-08-13
+license-url: "https://maplequanta.ca/terms-of-use/"
+url: "https://maplequanta.ca/ai-evaluation-assurance/"
+repository-code: "https://github.com/maple-quanta/ai-evaluation-assurance"
+abstract: >-
+  MQ-EVA is an independent assurance framework for determining whether the
+  evidence behind an AI performance claim is strong enough to justify the
+  procurement, deployment, or governance decision it is being used to support.
+  It assesses claims across seven dimensions — construct validity, evidence
+  integrity, statistical reliability, production realism, failure
+  characterisation, evaluator independence, and evaluation environment
+  integrity — using a five-level evidence hierarchy and deterministic,
+  recomputable measures. It is an assurance methodology, not a certification
+  scheme.
+keywords:
+  - AI assurance
+  - AI evaluation
+  - benchmark validity
+  - test evaluation validation and verification
+  - AI procurement
+  - AI governance

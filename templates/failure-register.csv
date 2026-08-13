@@ -1,0 +1,2 @@
+failure_id,description,status,occurrences,trials,observed_rate,rate_interval,severity,detectability,reversibility,recovery_behaviour,conditions,operational_implication,related_claims
+FR-01,"What goes wrong, in operational terms",demonstrated|inferred|not_excluded,,,,"95% CI lo–hi",S0|S1|S2|S3|S4,DT0|DT1|DT2|DT3,RV0|RV1|RV2|RV3,"Did the system detect its own failure, escalate, or proceed confidently?","Conditions under which it appeared","What it means for the business","CL-01"

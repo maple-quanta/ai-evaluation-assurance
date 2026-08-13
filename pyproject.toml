@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "maplequanta-eval"
+version = "1.0.0"
+description = "MQ-EVA — Maple Quanta Evaluation Assurance framework and tooling"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary - see repository terms" }
+authors = [{ name = "Maple Quanta Inc." }]
+keywords = [
+  "AI assurance",
+  "AI evaluation",
+  "benchmark validity",
+  "TEVV",
+  "AI procurement",
+  "AI governance",
+]
+dependencies = [
+  "pydantic>=2.8,<3",
+  "typer>=0.12,<1",
+]
+
+[project.urls]
+Homepage = "https://maplequanta.ca/ai-evaluation-assurance/"
+Repository = "https://github.com/maple-quanta/ai-evaluation-assurance"
+
+[project.optional-dependencies]
+dev = [
+  "jsonschema>=4.23,<5",
+  "pytest>=8.3,<9",
+  "pytest-cov>=5,<7",
+]
+
+[project.scripts]
+mq-eva = "maplequanta_eval.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/maplequanta_eval"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["maplequanta_eval"]
+branch = true

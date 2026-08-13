@@ -1,0 +1,189 @@
+{
+  "$defs": {
+    "Detectability": {
+      "description": "Whether the organisation would notice the failure.",
+      "enum": [
+        "DT0",
+        "DT1",
+        "DT2",
+        "DT3"
+      ],
+      "title": "Detectability",
+      "type": "string"
+    },
+    "FailureStatus": {
+      "description": "How a failure mode entered the register.\n\n``NOT_EXCLUDED`` is the status MCEF exists to surface: the evaluation did\nnot test for the mode, and nothing in the evidence rules it out.",
+      "enum": [
+        "demonstrated",
+        "inferred",
+        "not_excluded"
+      ],
+      "title": "FailureStatus",
+      "type": "string"
+    },
+    "Reversibility": {
+      "description": "Whether the effect can be undone.",
+      "enum": [
+        "RV0",
+        "RV1",
+        "RV2",
+        "RV3"
+      ],
+      "title": "Reversibility",
+      "type": "string"
+    },
+    "Severity": {
+      "description": "Consequence of a failure. Defined per engagement in the client's terms.",
+      "enum": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "title": "Severity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One observed or inferred failure mode.",
+  "properties": {
+    "id": {
+      "pattern": "^FR-[A-Z0-9-]+$",
+      "title": "Id",
+      "type": "string"
+    },
+    "description": {
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/FailureStatus",
+      "default": "demonstrated"
+    },
+    "occurrences": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Observed occurrences. Null when not measured.",
+      "title": "Occurrences"
+    },
+    "trials": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Trials in which the mode could have occurred.",
+      "title": "Trials"
+    },
+    "rate_low": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rate Low"
+    },
+    "rate_high": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Rate High"
+    },
+    "severity": {
+      "$ref": "#/$defs/Severity"
+    },
+    "detectability": {
+      "$ref": "#/$defs/Detectability"
+    },
+    "reversibility": {
+      "$ref": "#/$defs/Reversibility"
+    },
+    "recovery_behaviour": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Did the system detect its own failure, escalate, or proceed confidently?",
+      "title": "Recovery Behaviour"
+    },
+    "conditions": {
+      "description": "Stress conditions under which it appeared.",
+      "items": {
+        "type": "string"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "operational_implication": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Operational Implication"
+    },
+    "related_claims": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Related Claims",
+      "type": "array"
+    },
+    "related_evaluations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Related Evaluations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "description",
+    "severity",
+    "detectability",
+    "reversibility"
+  ],
+  "title": "MQ-EVA Failure Record",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maplequanta.ca/schemas/mq-eva/1.0.0/failure-record.schema.json"
+}

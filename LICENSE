@@ -1,0 +1,33 @@
+# Terms of Use
+
+Copyright © 2026 Maple Quanta Inc. All rights reserved.
+
+MQ-EVA is published by Maple Quanta Inc. so that the methodology can be read, cited, and evaluated on its merits. The following terms apply.
+
+## Methodology and documentation
+
+The contents of `methodology/`, `docs/`, and `examples/` may be read, quoted, and cited freely with attribution to Maple Quanta Inc. Please cite the version (see `CITATION.cff`).
+
+## Templates
+
+The templates in `templates/`, including the **Evaluation Disclosure Sheet**, are published for public use. They may be used, adapted, completed, and redistributed — including commercially and inside your own procurement documents — with attribution to Maple Quanta Inc.
+
+Completing a Maple Quanta template is a disclosure exercise. It is not a Maple Quanta assessment and does not constitute assurance, certification, or endorsement of the results it records.
+
+## Schemas
+
+The JSON Schemas in `schemas/` may be used and implemented freely, including in commercial products, so that evaluation records can be exchanged between tools.
+
+## Software
+
+The software in `src/` and `scripts/` is provided for use with the framework. All other rights are reserved by Maple Quanta Inc. See the terms published at <https://maplequanta.ca/terms-of-use/>.
+
+## Trademarks
+
+"Maple Quanta", "MQ-EVA", and "MQ-AICIR" are marks of Maple Quanta Inc. These terms do not grant permission to use them in a way that suggests Maple Quanta produced, reviewed, endorsed, or assured your work.
+
+## No warranty and no certification
+
+THE MATERIALS AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL MAPLE QUANTA INC. BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THESE MATERIALS.
+
+MQ-EVA is an assurance methodology. It is not a certification scheme, and Maple Quanta Inc. is not an accredited certification body. Applying this framework does not certify conformity with ISO/IEC 42001 or any other standard, and does not constitute legal, regulatory, or compliance advice.

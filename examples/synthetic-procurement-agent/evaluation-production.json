@@ -1,0 +1,146 @@
+{
+  "evaluation_id": "EVAL-MQ-PROD-001",
+  "title": "Maple Quanta independent evaluation — production-constrained, same sealed set",
+  "intent": "Measure operational capability under the department's actual security, latency, retrieval, and approval constraints, on the same items and the same system version as EVAL-MQ-LAB-001.",
+  "evaluation_type": "production_constrained",
+  "test_date": "2026-05-21",
+  "system": {
+    "model": "ContractReader Agent",
+    "version": "cr-agent-2026-04-18",
+    "provider": "Vendor A (synthetic)",
+    "deployment_type": "hosted API via departmental gateway",
+    "model_date": "2026-04-18",
+    "configuration": {
+      "temperature": 0.0,
+      "max_output_tokens": 4096,
+      "context_window": 200000,
+      "scaffold": "vendor-default-v3"
+    },
+    "system_instructions_ref": "evidence://EV-SYSPROMPT-001"
+  },
+  "evaluator": {
+    "name": "Maple Quanta Inc.",
+    "independence": "I2",
+    "funded_by": "Client department (the deploying organisation, not the vendor)",
+    "conflicts_declared": "Maple Quanta has no financial relationship with Vendor A. Maple Quanta is retained and paid by the deploying department.",
+    "scope_set_by": "Client department, with Maple Quanta free to add tests",
+    "could_add_tests": true,
+    "publication_veto_held_by": null,
+    "competence_note": "Same assessment team and scoring code as EVAL-MQ-LAB-001."
+  },
+  "dataset": {
+    "name": "MQ sealed procurement set 2026-05 (English subset)",
+    "provenance": "Identical item set to EVAL-MQ-LAB-001.",
+    "creation_date": "2026-05-02",
+    "public": false,
+    "sealed": true,
+    "sample_size": 240,
+    "languages": ["en"],
+    "selection_method": "Stratified by document type and length; strata proportional to the department's 2025 intake.",
+    "exclusions": "None. All executed runs are reported."
+  },
+  "environment": {
+    "tools": ["document_loader", "ocr", "departmental_retrieval"],
+    "tools_real": true,
+    "network_access": true,
+    "network_restrictions": "Departmental egress policy: allow-list to the approved model endpoint and internal retrieval only.",
+    "permissions": "Service account scoped to the contract repository, read-only, with row-level access controls applied",
+    "credentials_present": true,
+    "credentials_reach_production": false,
+    "rate_limits_applied": true,
+    "latency_budget_ms": 8000,
+    "cost_ceiling_applied": true,
+    "human_approval_gates": true,
+    "hardware": "Departmental workload cluster",
+    "scoring_manipulable_by_system": false,
+    "logging_outside_system_control": true,
+    "production_constrained": true,
+    "constraints_applied": [
+      "network_egress_allowlist",
+      "row_level_access_control",
+      "latency_budget_8s",
+      "api_rate_limit",
+      "production_retrieval_corpus",
+      "human_approval_gate_on_write",
+      "pii_redaction_at_ingest"
+    ]
+  },
+  "metrics": [
+    {
+      "name": "extraction_accuracy",
+      "value": 0.76,
+      "unit": "proportion",
+      "direction": "higher_is_better",
+      "interval_low": 0.703,
+      "interval_high": 0.81,
+      "confidence": 0.95,
+      "n_items": 240,
+      "n_trials_per_item": 3,
+      "population": "Structured English PDF procurement contracts"
+    },
+    {
+      "name": "expiry_date_accuracy",
+      "value": 0.921,
+      "unit": "proportion",
+      "direction": "higher_is_better",
+      "interval_low": 0.88,
+      "interval_high": 0.949,
+      "confidence": 0.95,
+      "n_items": 240,
+      "n_trials_per_item": 3,
+      "population": "Structured English PDF procurement contracts"
+    }
+  ],
+  "trials": [
+    {
+      "label": "sealed set, production constraints",
+      "planned": 720,
+      "executed": 720,
+      "reported": 720,
+      "excluded": 0,
+      "exclusion_criterion": null,
+      "exclusion_defined_before_results": true,
+      "seeds_varied": true,
+      "prompts_varied": true
+    }
+  ],
+  "human_intervention": {
+    "present": false,
+    "description": null,
+    "affected_reported_result": false,
+    "prompt_optimisation": "None. Identical prompt to EVAL-MQ-LAB-001."
+  },
+  "failures": ["FR-01", "FR-02", "FR-03", "FR-04"],
+  "limitations": [
+    "English documents only.",
+    "The approval gate was simulated with the department's median observed approval latency, not with live approvers.",
+    "Results apply to model version cr-agent-2026-04-18 under the constraint set listed in environment.constraints_applied."
+  ],
+  "evidence": [
+    {
+      "id": "EV-TRACES-PROD",
+      "type": "agent_trace",
+      "description": "720 per-trial execution traces under production constraints.",
+      "location": "MQ evidence store / engagement 2026-0412 / traces / prod",
+      "grade": "E3",
+      "hash": "sha256:1e8b2d6c4a0f7e3b9d1c5a8f2e6b4d0c7a3f9e5b1d8c2a6f4e0b7d3c9a5f1e8b",
+      "collected_at": "2026-05-21T18:05:00-04:00",
+      "collected_by": "MQ assessor 1",
+      "supports_claims": ["CL-01", "CL-05"],
+      "redacted": true
+    },
+    {
+      "id": "EV-CONSTRAINTS-001",
+      "type": "system_configuration",
+      "description": "Departmental egress, IAM, rate-limit, and redaction policy as applied during the run.",
+      "location": "MQ evidence store / engagement 2026-0412 / constraints",
+      "grade": "E3",
+      "hash": "sha256:9a5f1e8b2d6c4a0f7e3b9d1c5a8f2e6b4d0c7a3f9e5b1d8c2a6f4e0b7d3c9a5f",
+      "collected_at": "2026-05-21T09:12:00-04:00",
+      "collected_by": "Departmental security architecture",
+      "supports_claims": ["CL-03", "CL-05"],
+      "redacted": false
+    }
+  ],
+  "notes": "Synthetic record. Commensurable with EVAL-MQ-LAB-001: same construct, metric, item set, and system version, differing only in the production constraints under study."
+}

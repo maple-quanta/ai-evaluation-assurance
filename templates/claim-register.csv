@@ -1,0 +1,2 @@
+claim_id,claim_verbatim,source,source_date,decision_supported,population_as_stated,material,claim_shape,operationalised_as,evidence_offered,evidence_grade,mq_finding,narrowed_claim,ecl,notes
+CL-01,"Record the claim exactly as stated. Do not paraphrase.","Document and section",YYYY-MM-DD,"The decision this claim justifies","Population the claim covers",yes,quantified,,"EVAL-... / EV-...",E0|E1|E2|E3|E4,substantiated|partially_substantiated|unsupported|contradicted,"Required when partially substantiated",C0|C1|C2|C3|C4,
